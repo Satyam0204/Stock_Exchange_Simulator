@@ -1,0 +1,463 @@
+{
+  "datasets": [
+    {
+      "name": "latest_stock_market_snapshot",
+      "displayName": "Latest Stock Market Snapshot",
+      "queryLines": [
+        "SELECT\n",
+        "  symbol,\n",
+        "  avg_price,\n",
+        "  total_volume,\n",
+        "  trade_count,\n",
+        "  total_trade_value,\n",
+        "  window_start\n",
+        "FROM\n",
+        "  stock_data.gold.gold_stock_streaming\n",
+        "WHERE\n",
+        "  window_start\n",
+        "    = (\n",
+        "      SELECT\n",
+        "        MAX(window_start)\n",
+        "      FROM\n",
+        "        stock_data.gold.gold_stock_streaming\n",
+        "    )\n",
+        "ORDER BY\n",
+        "  total_trade_value DESC;"
+      ]
+    },
+    {
+      "name": "price_movement",
+      "displayName": "Average Price Over Time",
+      "queryLines": [
+        "SELECT\n",
+        "  window_start,\n",
+        "  symbol,\n",
+        "  avg_price\n",
+        "FROM\n",
+        "  stock_data.gold.gold_stock_streaming\n",
+        "ORDER BY\n",
+        "  window_start;"
+      ]
+    },
+    {
+      "name": "top_traded_stocks",
+      "displayName": "Top Stocks by Traded Value",
+      "queryLines": [
+        "SELECT\n",
+        "  symbol,\n",
+        "  SUM(trade_count) AS trades,\n",
+        "  SUM(total_volume) AS volume,\n",
+        "  ROUND(SUM(total_trade_value), 2) AS traded_value\n",
+        "FROM\n",
+        "  stock_data.gold.gold_stock_streaming\n",
+        "GROUP BY\n",
+        "  symbol\n",
+        "ORDER BY\n",
+        "  traded_value DESC\n",
+        "LIMIT 10;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "0bab1765",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "latest_stock_market_table",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_stock_market_snapshot",
+                  "fields": [
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    },
+                    {
+                      "name": "avg_price",
+                      "expression": "`avg_price`"
+                    },
+                    {
+                      "name": "total_volume",
+                      "expression": "`total_volume`"
+                    },
+                    {
+                      "name": "trade_count",
+                      "expression": "`trade_count`"
+                    },
+                    {
+                      "name": "total_trade_value",
+                      "expression": "`total_trade_value`"
+                    },
+                    {
+                      "name": "window_start",
+                      "expression": "`window_start`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Latest Stock Activity"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "symbol"
+                  },
+                  {
+                    "fieldName": "avg_price"
+                  },
+                  {
+                    "fieldName": "total_volume"
+                  },
+                  {
+                    "fieldName": "trade_count"
+                  },
+                  {
+                    "fieldName": "total_trade_value"
+                  },
+                  {
+                    "fieldName": "window_start"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 10,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "active_stocks",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_stock_market_snapshot",
+                  "fields": [
+                    {
+                      "name": "countdistinct(symbol)",
+                      "expression": "COUNT(DISTINCT `symbol`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Active Stocks"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(symbol)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "total_trades",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_stock_market_snapshot",
+                  "fields": [
+                    {
+                      "name": "sum(trade_count)",
+                      "expression": "SUM(`trade_count`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Trades"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(trade_count)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "total_volume",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_stock_market_snapshot",
+                  "fields": [
+                    {
+                      "name": "sum(total_volume)",
+                      "expression": "SUM(`total_volume`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Volume"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_volume)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "trade_value",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "latest_stock_market_snapshot",
+                  "fields": [
+                    {
+                      "name": "sum(total_trade_value)",
+                      "expression": "SUM(`total_trade_value`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Trade Value"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_trade_value)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 0,
+            "width": 3,
+            "height": 4
+          }
+        },
+        {
+          "widget": {
+            "name": "average_price_over_time",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "price_movement",
+                  "fields": [
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    },
+                    {
+                      "name": "window_start",
+                      "expression": "`window_start`"
+                    },
+                    {
+                      "name": "avg(avg_price)",
+                      "expression": "AVG(`avg_price`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Average Price Over Time",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "window_start",
+                  "displayName": "window_start",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(avg_price)",
+                  "displayName": "avg_price",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "symbol",
+                  "displayName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top_stocks_by_traded_value",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "top_traded_stocks",
+                  "fields": [
+                    {
+                      "name": "symbol",
+                      "expression": "`symbol`"
+                    },
+                    {
+                      "name": "sum(traded_value)",
+                      "expression": "SUM(`traded_value`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Top Stocks by Traded Value"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "symbol",
+                  "displayName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(traded_value)",
+                  "displayName": "traded_value",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "symbol",
+                  "displayName": "symbol",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 10,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
