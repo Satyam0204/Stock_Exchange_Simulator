@@ -8,7 +8,8 @@ The project is centered on Databricks and brings together **GCS, Pub/Sub, Unity 
 
 ## Architecture
 
-![Stock Market Data Engineering Architecture](docs/architecture.png)
+![Stock Market Data Engineering Architecture](<img width="1672" height="941" alt="Architecture" src="https://github.com/user-attachments/assets/4eeb82f9-4e34-4ddd-b2c9-6923c191bf4a" />
+)
 
 The project contains two ingestion paths:
 
