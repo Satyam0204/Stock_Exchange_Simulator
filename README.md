@@ -198,4 +198,3 @@ GCS → Auto Loader → Bronze → Silver → Gold
 
 **Streaming:**  
 Python → Pub/Sub → Bronze → Silver → 5-minute Gold → Dashboard
-```
