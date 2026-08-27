@@ -1,4 +1,3 @@
-```markdown
 # Stock Market Data Engineering Pipeline on GCP + Databricks
 
 A compact end-to-end **batch and near-real-time stock market data engineering project** built on **Google Cloud Platform and Databricks**.
