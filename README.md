@@ -8,8 +8,7 @@ The project is centered on Databricks and brings together **GCS, Pub/Sub, Unity 
 
 ## Architecture
 
-![Stock Market Data Engineering Architecture](<img width="1672" height="941" alt="Architecture" src="https://github.com/user-attachments/assets/4eeb82f9-4e34-4ddd-b2c9-6923c191bf4a" />
-)
+![Stock Market Data Engineering Architecture](https://github.com/user-attachments/assets/4eeb82f9-4e34-4ddd-b2c9-6923c191bf4a)
 
 The project contains two ingestion paths:
 
@@ -132,7 +131,7 @@ Because the project runs on Databricks Serverless compute, streaming pipelines u
 
 The streaming pipeline is orchestrated using **Databricks Workflows**.
 
-![Databricks Workflow](docs/workflow.png)
+![Databricks Workflow](https://github.com/user-attachments/assets/bb9aed45-ff0a-410e-807e-c83050ba53b2)
 
 **Bronze Streaming → Silver Streaming → Gold Streaming → Dashboard Refresh**
 
@@ -144,7 +143,7 @@ Each task executes only after the previous task completes successfully.
 
 The final streaming Gold table powers a **Databricks AI/BI dashboard**.
 
-![Stock Market Live Analytics Dashboard](docs/dashboard.png)
+![Stock Market Live Analytics Dashboard](https://github.com/user-attachments/assets/57e55d04-e2bc-440e-b13c-a9a25a61e9bd)
 
 The dashboard provides:
 
